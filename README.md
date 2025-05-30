@@ -1,11 +1,11 @@
-# Secure Web Shield Nigeria 🛡️
+# Acelab Phishing Detection Nigeria 🛡️
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://python.org)
 [![Flask](https://img.shields.io/badge/Flask-3.0+-green.svg)](https://flask.palletsprojects.com/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg)]()
 
-**Secure Web Shield Nigeria** is an advanced AI-powered phishing detection system designed specifically to protect Nigerian internet users from cyber threats, phishing attacks, and online fraud. The platform uses machine learning algorithms to analyze websites and provide real-time security assessments.
+**Acelab Phishing Detection Nigeria** is an advanced AI-powered phishing detection system designed specifically to protect Nigerian internet users from cyber threats, phishing attacks, and online fraud. The platform uses machine learning algorithms to analyze websites and provide real-time security assessments.
 
 ## 🚀 Features
 
@@ -263,7 +263,7 @@ CMD ["python", "app.py"]
 2. **Create a feature branch**: `git checkout -b feature/amazing-feature`
 3. **Commit changes**: `git commit -m 'Add amazing feature'`
 4. **Push to branch**: `git push origin feature/amazing-feature`
-5. **Open a Pull Request**
+5. **Open a Pull Request`
 
 ### Contribution Guidelines
 - Follow PEP 8 style guidelines
@@ -284,9 +284,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📞 Support
 
-- **Email**: support@securewebshield.ng
-- **Website**: [securewebshield.ng](https://securewebshield.ng)
-- **Issues**: [GitHub Issues](https://github.com/yourusername/secure-web-shield-nigeria/issues)
+- **Email**: pchukwuemeka424@gmail.com
+- **Issues**: [GitHub Issues](https://github.com/pchukwuemeka424/acelab_phishing_detection_ml/issues)
 
 ## 🔮 Future Enhancements
 
