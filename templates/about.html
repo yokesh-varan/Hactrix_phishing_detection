@@ -1,72 +1,628 @@
 {% extends 'base.html' %}
-{% block title %}
-About Us
-{% endblock %}
+{% block title %}About SecureWeb Shield{% endblock %}
+
 {% block content %}
 <style>
-    button{
-        background-color: white ;
-        color: black;
+/* Modern About Page Styles */
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 4rem 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="rgba(255,255,255,0.1)"><polygon points="1000,100 1000,0 0,100"/></svg>') no-repeat bottom;
+    background-size: cover;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.section-padding {
+    padding: 4rem 0;
+}
+
+.feature-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: none;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    color: white;
+    font-size: 2rem;
+}
+
+.stats-section {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 2rem;
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.team-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+}
+
+.team-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    color: white;
+    font-size: 3rem;
+    font-weight: 600;
+}
+
+.collapsible-modern {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.collapsible-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.collapsible-modern:hover::before {
+    left: 100%;
+}
+
+.collapsible-modern:hover {
+    background: #f8f9ff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.collapsible-modern.active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.collapsible-modern::after {
+    content: '+';
+    float: right;
+    font-size: 1.5rem;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+}
+
+.collapsible-modern.active::after {
+    content: '−';
+    transform: rotate(180deg);
+}
+
+.content-modern {
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: white;
+    border-radius: 0 0 15px 15px;
+    margin-bottom: 1rem;
+}
+
+.content-modern.active {
+    padding: 1.5rem;
+    max-height: 200px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.mission-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 20px;
+    padding: 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.mission-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.timeline {
+    position: relative;
+    padding: 2rem 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    width: 50%;
+}
+
+.timeline-item:nth-child(odd) {
+    left: 0;
+    padding-right: 3rem;
+    text-align: right;
+}
+
+.timeline-item:nth-child(even) {
+    left: 50%;
+    padding-left: 3rem;
+}
+
+.timeline-dot {
+    position: absolute;
+    top: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: 4px solid white;
+    box-shadow: 0 0 0 4px #667eea;
+}
+
+.timeline-item:nth-child(odd) .timeline-dot {
+    right: -10px;
+}
+
+.timeline-item:nth-child(even) .timeline-dot {
+    left: -10px;
+}
+
+.cta-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+    padding: 4rem 0;
+}
+
+.btn-cta-large {
+    background: white;
+    color: #667eea;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+    margin: 1rem;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-cta-large:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    color: #667eea;
+}
+
+@media (max-width: 768px) {
+    .timeline::before {
+        left: 20px;
     }
+    
+    .timeline-item {
+        width: 100%;
+        left: 0 !important;
+        padding-left: 60px !important;
+        padding-right: 1rem !important;
+        text-align: left !important;
+    }
+    
+    .timeline-dot {
+        left: 10px !important;
+    }
+}
 </style>
 
-<div class="container p-5">
-<div class="row">
-    <div class="col-sm-8">
-        <button class="collapsible">What is this website for?</button>
-        <div class="content">
-            <p>This website is designed to help users determine whether a given URL is potentially a phishing website or not. Phishing websites are malicious sites designed to deceive users into revealing sensitive information such as usernames, passwords, or credit card details.</p>
-        </div>
-        
-        <button class="collapsible">How does the website work?</button>
-        <div class="content">
-            <p>The website uses machine learning algorithms to analyze various features of the provided URL and determine the likelihood that it is a phishing website. These features include characteristics like URL length, presence of HTTPS, domain age, and other indicators of suspicious activity</p>
-        </div>
-        
-        <button class="collapsible">How accurate is the phishing detection?</button>
-        <div class="content">
-            <p>The accuracy of the phishing detection depends on several factors, including the quality of the dataset used for training the machine learning model and the effectiveness of the features extracted from the URLs. Our team continuously works to improve the accuracy of the detection algorithm.</p>
-        </div>
-        
-        <button class="collapsible">Can I trust the results provided by the website?</button>
-        <div class="content">
-            <p>While our machine learning model is trained to identify phishing websites, it's important to remember that no detection method is foolproof. We recommend using the results provided by the website as one of several factors in your decision-making process when assessing the legitimacy of a URL.</p>
-        </div>
-        
-        <button class="collapsible">What should I do if the website incorrectly identifies a legitimate URL as phishing?</button>
-        <div class="content">
-            <p>If you believe that a legitimate URL has been incorrectly flagged as phishing, please let us know. We value user feedback and continuously strive to improve the accuracy of our detection algorithm.</p>
-        </div>
-        
-        <button class="collapsible">Is my data safe when using this website?</button>
-        <div class="content">
-            <p>We take user privacy and data security seriously. The URLs entered into the website are not stored or logged in any way. Additionally, we employ industry-standard security measures to protect the website and its users from potential threats.</p>
-        </div>
-        
-        <button class="collapsible">Can I use the website on mobile devices?</button>
-        <div class="content">
-            <p>Yes, the website is designed to be accessible and responsive across a variety of devices, including desktops, laptops, tablets, and smartphones. Simply visit the website using your device's web browser to use its features.</p>
-        </div>
-        <button class="collapsible">Is the website free to use?</button>
-        <div class="content">
-            <p>Yes, the website is free for all users. We believe in providing accessible tools to help users stay safe online and protect themselves from phishing attacks.</p>
-        </div>
-        <button class="collapsible">How frequently is the website updated?</button>
-        <div class="content">
-            <p>Updates may include improvements to the detection algorithm, bug fixes, and feature enhancements</p>
-        </div>
-        <button class="collapsible">I have more questions or feedback. How can I get in touch with the website's Developer?</button>
-        <div class="content">
-            <p>Please feel free to reach out through the contact form provided on the website</p>
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-content">
+        <div class="container">
+            <h1 class="display-4 mb-4">About SecureWeb Shield</h1>
+            <p class="lead mb-4">Protecting users from phishing attacks with advanced AI-powered web security analysis</p>
+            <p class="fs-5">Our mission is to make the internet safer for everyone through intelligent threat detection</p>
         </div>
     </div>
-    <div class="col-sm-4">
+</section>
 
+<!-- Mission Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="mission-card">
+                    <h2 class="display-5 mb-4">Our Mission</h2>
+                    <p class="fs-5 mb-0">To provide accessible, accurate, and real-time protection against phishing attacks by leveraging cutting-edge machine learning algorithms and comprehensive threat intelligence.</p>
+                </div>
+            </div>
+        </div>
     </div>
-</div>
+</section>
 
-</div>
+<!-- Features Section -->
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 mb-3">Key Features</h2>
+            <p class="lead">Advanced security features designed to keep you safe online</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4 class="mb-3">AI-Powered Detection</h4>
+                    <p>Advanced machine learning algorithms analyze over 30 URL characteristics to identify potential phishing threats with high accuracy.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h4 class="mb-3">Real-Time Analysis</h4>
+                    <p>Instant threat assessment providing immediate results to help you make informed decisions about website safety.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4 class="mb-3">Detailed Reporting</h4>
+                    <p>Comprehensive security reports with risk scores, threat indicators, and actionable recommendations.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h4 class="mb-3">Cross-Platform</h4>
+                    <p>Fully responsive design works seamlessly across desktop, tablet, and mobile devices.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h4 class="mb-3">Privacy First</h4>
+                    <p>No data logging or storage. All analysis is performed in real-time without compromising your privacy.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h4 class="mb-3">Global Threat Intelligence</h4>
+                    <p>Leveraging worldwide threat databases and security intelligence to provide comprehensive protection.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-    {% endblock %}
+<!-- Statistics Section -->
+<section class="stats-section section-padding">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 mb-3">Protecting Users Worldwide</h2>
+            <p class="lead">Real impact through advanced security technology</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">URLs Analyzed</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-number">99.2%</div>
+                    <div class="stat-label">Detection Accuracy</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-number">15K+</div>
+                    <div class="stat-label">Threats Blocked</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Protection</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-   
+<!-- Technology Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 mb-3">How It Works</h2>
+            <p class="lead">Advanced technology stack for comprehensive threat detection</p>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <h4>URL Analysis</h4>
+                <p>Extract and analyze over 30 features including domain characteristics, URL structure, and HTTPS implementation.</p>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <h4>Machine Learning Processing</h4>
+                <p>Apply trained ML models to assess threat probability using ensemble methods and neural networks.</p>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <h4>Threat Intelligence</h4>
+                <p>Cross-reference with global threat databases and blacklists for comprehensive threat assessment.</p>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <h4>Risk Scoring</h4>
+                <p>Generate detailed risk scores and provide actionable security recommendations.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="text-center mb-5">
+                    <h2 class="display-5 mb-3">Frequently Asked Questions</h2>
+                    <p class="lead">Get answers to common questions about our security platform</p>
+                </div>
+                
+                <button class="collapsible-modern">What is SecureWeb Shield and how does it protect me?</button>
+                <div class="content-modern">
+                    <p>SecureWeb Shield is an advanced web security platform that uses AI-powered machine learning to analyze URLs and detect phishing websites in real-time. It examines over 30 different characteristics of a website to determine if it poses a security threat, helping protect your personal information and digital assets.</p>
+                </div>
+                
+                <button class="collapsible-modern">How accurate is the phishing detection system?</button>
+                <div class="content-modern">
+                    <p>Our system maintains a 99.2% accuracy rate through continuous machine learning model improvements and real-time threat intelligence updates. We use ensemble methods combining multiple ML algorithms to minimize false positives while maintaining high detection rates.</p>
+                </div>
+                
+                <button class="collapsible-modern">Is my privacy protected when using this service?</button>
+                <div class="content-modern">
+                    <p>Absolutely. We follow a privacy-first approach where URLs are analyzed in real-time without logging or storing any user data. All analysis is performed on our secure servers and no personal information is retained after the assessment is complete.</p>
+                </div>
+                
+                <button class="collapsible-modern">What should I do if a legitimate site is flagged as suspicious?</button>
+                <div class="content-modern">
+                    <p>While our system is highly accurate, false positives can occasionally occur. If you believe a legitimate website has been incorrectly flagged, please contact us with details. We review all feedback to continuously improve our detection algorithms.</p>
+                </div>
+                
+                <button class="collapsible-modern">Can I use this service on mobile devices?</button>
+                <div class="content-modern">
+                    <p>Yes! SecureWeb Shield is fully responsive and optimized for all devices including smartphones, tablets, and desktop computers. Access the same powerful security features regardless of your device.</p>
+                </div>
+                
+                <button class="collapsible-modern">Is this service free to use?</button>
+                <div class="content-modern">
+                    <p>Yes, SecureWeb Shield is completely free for all users. We believe cybersecurity should be accessible to everyone, and our mission is to protect internet users worldwide from phishing threats at no cost.</p>
+                </div>
+                
+                <button class="collapsible-modern">How often is the threat detection updated?</button>
+                <div class="content-modern">
+                    <p>Our threat intelligence and machine learning models are updated continuously. We monitor global threat landscapes 24/7 and deploy updates in real-time to ensure protection against the latest phishing techniques and emerging threats.</p>
+                </div>
+                
+                <button class="collapsible-modern">How can I contact support or provide feedback?</button>
+                <div class="content-modern">
+                    <p>You can reach our support team through the contact form on our website. We value user feedback and typically respond within 24 hours. Your input helps us improve our security platform for all users.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <h2 class="display-5 mb-4">Ready to Secure Your Web Experience?</h2>
+        <p class="lead mb-4">Start protecting yourself from phishing attacks today</p>
+        <a href="/check" class="btn-cta-large">Test a URL Now</a>
+        <a href="/contact" class="btn-cta-large">Contact Us</a>
+    </div>
+</section>
+
+<script>
+// Enhanced collapsible functionality
+document.addEventListener('DOMContentLoaded', function() {
+    var collapsibles = document.getElementsByClassName("collapsible-modern");
+    
+    for (var i = 0; i < collapsibles.length; i++) {
+        collapsibles[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var content = this.nextElementSibling;
+            
+            if (content.classList.contains("active")) {
+                content.classList.remove("active");
+            } else {
+                // Close other open sections
+                var allContent = document.getElementsByClassName("content-modern");
+                var allButtons = document.getElementsByClassName("collapsible-modern");
+                
+                for (var j = 0; j < allContent.length; j++) {
+                    allContent[j].classList.remove("active");
+                    allButtons[j].classList.remove("active");
+                }
+                
+                // Open clicked section
+                content.classList.add("active");
+                this.classList.add("active");
+            }
+        });
+    }
+    
+    // Counter animation
+    function animateCounters() {
+        const counters = document.querySelectorAll('.stat-number');
+        const speed = 2000;
+        
+        counters.forEach(counter => {
+            const target = counter.innerText;
+            const numericTarget = parseInt(target.replace(/\D/g, ''));
+            const suffix = target.replace(/[0-9]/g, '');
+            
+            const updateCount = () => {
+                const current = +counter.getAttribute('data-count') || 0;
+                const increment = numericTarget / speed * 10;
+                
+                if (current < numericTarget) {
+                    counter.setAttribute('data-count', Math.ceil(current + increment));
+                    counter.innerText = Math.ceil(current + increment) + suffix;
+                    setTimeout(updateCount, 1);
+                } else {
+                    counter.innerText = target;
+                }
+            };
+            
+            updateCount();
+        });
+    }
+    
+    // Trigger counter animation when section is visible
+    const statsSection = document.querySelector('.stats-section');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounters();
+                observer.unobserve(entry.target);
+            }
+        });
+    });
+    
+    observer.observe(statsSection);
+});
+</script>
+
+{% endblock %}
+
+

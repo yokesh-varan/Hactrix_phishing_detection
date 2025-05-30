@@ -7,111 +7,445 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Bootstrap Bundle JS -->
-    
-    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <!-- Custom JavaScript -->
-    <script>
-      function showLoading() {
-        document.getElementById('loading').style.display = 'block';
-      }
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   
-      function hideLoading() {
-        document.getElementById('loading').style.display = 'none';
-      }
-    </script>
-</head>
-<style>
-
-</style>
-<body >
-<div id="google_translate_element"></div>
- 
-    <script type="text/javascript">
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement(
-                {pageLanguage: 'en'},
-                'google_translate_element'
-            );
-        }
-    </script>
- 
-    <script type="text/javascript"
-            src=
-"https://translate.google.com/translate_a/element.js?
-cb=googleTranslateElementInit">
-    </script>
-
-
-
-
-<nav class="navbar navbar-expand-sm  shadow-lg text-dark navbar-light">
-  <div class="container">
-    <a class="navbar-brand" href="/"><img src="{{ url_for('static', filename='images/logo.png') }}" class="img-fluid" style="width: 30%;"></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="collapsibleNavbar">
-      <ul class="navbar-nav">
-        <li class="nav-item">
-          <a class="nav-link text-dark" href="/">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-dark" href="/about">About</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-dark" href="/check">Assessment</a>
-        </li>
-<!--         <li class="nav-item">
-          <a class="nav-link text-dark" href="/reports">Reports</a>
-        </li> -->
-        {% if 'username' in session %}
-        <li class="nav-item">
-          <a class="nav-link text-dark" href="/profile">Report URL</a>
-        </li>
-        {% endif %}
-        <li class="nav-item">
-          <a class="nav-link text-dark" href="/signup">Register</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-dark" href="/login">Login</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link text-dark" href="/contact">Contact Us</a>
-        </li>
-        {% if 'username' in session %}
-        <li class="nav-item">
-          <a class="nav-link text-dark" href="/logout">Logout</a>
-        </li>
-        {% endif %}
-      </ul>
-    </div>
-  </div>
-</nav>
-{% block content %}
-{% endblock %}
-<div id="loading" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); z-index: 9999;">
-    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 24px;">
-     Analysing Domain Url..
-    </div>
-  </div>
+  <!-- Custom JavaScript -->
   <script>
+    function showLoading() {
+      document.getElementById('loading').style.display = 'block';
+    }
+
+    function hideLoading() {
+      document.getElementById('loading').style.display = 'none';
+    }
+  </script>
+
+  <!-- Modern Header Styles -->
+  <style>
+    /* Modern Navigation Styles */
+    .modern-navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      padding: 1rem 0;
+      position: static; /* Changed from fixed to static */
+      top: auto; /* Remove top positioning */
+      width: 100%;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .modern-navbar.scrolled {
+      background: rgba(255, 255, 255, 0.98);
+      padding: 0.5rem 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .navbar-brand-modern {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-brand-modern:hover {
+      transform: scale(1.05);
+    }
+
+    .brand-logo {
+      height: 45px;
+      width: auto;
+      margin-right: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .brand-text {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #0a2463 0%, #3066be 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0;
+    }
+
+    .navbar-nav-modern {
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-link-modern {
+      color: #2c3e50 !important;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.75rem 1.2rem !important;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      position: relative;
+      text-decoration: none;
+      overflow: hidden;
+    }
+
+    .nav-link-modern:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(13, 110, 253, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .nav-link-modern:hover:before {
+      left: 100%;
+    }
+
+    .nav-link-modern:hover {
+      background: rgba(13, 110, 253, 0.08);
+      color: #0d6efd !important;
+      transform: translateY(-2px);
+    }
+
+    .nav-link-modern.active {
+      background: linear-gradient(135deg, #0d6efd, #6610f2);
+      color: white !important;
+      box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+    }
+
+    .btn-cta {
+      background: linear-gradient(135deg, #0d6efd, #6610f2);
+      border: none;
+      color: white;
+      padding: 0.6rem 1.5rem;
+      border-radius: 25px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+      margin-left: 1rem;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(13, 110, 253, 0.4);
+      color: white;
+    }
+
+    .btn-outline-cta {
+      border: 2px solid #0d6efd;
+      color: #0d6efd;
+      background: transparent;
+      padding: 0.5rem 1.3rem;
+      border-radius: 25px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      margin-left: 0.5rem;
+    }
+
+    .btn-outline-cta:hover {
+      background: #0d6efd;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+    }
+
+    .navbar-toggler-modern {
+      border: none;
+      padding: 0.5rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      background: rgba(13, 110, 253, 0.1);
+    }
+
+    .navbar-toggler-modern:focus {
+      box-shadow: none;
+    }
+
+    .navbar-toggler-modern:hover {
+      background: rgba(13, 110, 253, 0.2);
+    }
+
+    .hamburger {
+      width: 24px;
+      height: 20px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      display: block;
+      position: absolute;
+      height: 3px;
+      width: 100%;
+      background: #0d6efd;
+      border-radius: 3px;
+      opacity: 1;
+      left: 0;
+      transform: rotate(0deg);
+      transition: 0.25s ease-in-out;
+    }
+
+    .hamburger span:nth-child(1) {
+      top: 0px;
+    }
+
+    .hamburger span:nth-child(2) {
+      top: 8px;
+    }
+
+    .hamburger span:nth-child(3) {
+      top: 16px;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      top: 8px;
+      transform: rotate(135deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+      left: -60px;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      top: 8px;
+      transform: rotate(-135deg);
+    }
+
+    .user-dropdown {
+      position: relative;
+    }
+
+    .user-avatar {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0d6efd, #6610f2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .user-avatar:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+    }
+
+    .translate-widget {
+      margin-left: 1rem;
+      padding: 0.5rem;
+      border-radius: 8px;
+      background: rgba(13, 110, 253, 0.1);
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 991px) {
+      .navbar-collapse {
+        background: rgba(255, 255, 255, 0.98);
+        margin-top: 1rem;
+        padding: 1.5rem;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(20px);
+      }
+
+      .navbar-nav-modern {
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+
+      .nav-link-modern {
+        text-align: center;
+        margin: 0.2rem 0;
+      }
+
+      .btn-cta, .btn-outline-cta {
+        margin: 0.5rem 0;
+        text-align: center;
+        display: block;
+      }
+
+      .brand-text {
+        font-size: 1.3rem;
+      }
+
+      .brand-logo {
+        height: 35px;
+      }
+    }
+
+    /* Remove navbar spacing since it's no longer fixed */
+    body {
+      padding-top: 0 !important; /* Remove padding */
+    }
+
+    .container, .container-fluid {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+    }
+
+    /* Remove main content spacing adjustments */
+    main, .main-content, .content {
+      margin-top: 0 !important;
+      padding-top: 0 !important; /* Remove extra padding */
+    }
+
+    @media (max-width: 991px) {
+      body {
+        padding-top: 0 !important; /* Remove mobile padding */
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-top: 0 !important; /* Remove mobile padding */
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Google Translate Widget -->
+  <div id="google_translate_element" style="display: none;"></div>
+  
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        {pageLanguage: 'en'},
+        'google_translate_element'
+      );
+    }
+  </script>
+  
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <!-- Modern Navigation Header -->
+  <nav class="navbar navbar-expand-lg modern-navbar" id="modernNavbar">
+    <div class="container">
+      <!-- Brand -->
+      <a class="navbar-brand-modern" href="/">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Secure Web Shield" class="brand-logo">
+
+      </a>
+
+      <!-- Mobile Toggle Button -->
+      <button class="navbar-toggler navbar-toggler-modern" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </button>
+
+      <!-- Navigation Menu -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto navbar-nav-modern">
+          <li class="nav-item">
+            <a class="nav-link nav-link-modern active" href="/">
+              <i class="fas fa-home me-2"></i>Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-modern" href="/about">
+              <i class="fas fa-info-circle me-2"></i>About
+            </a>
+          </li>
+      
+          
+
+          <!-- Translate Widget -->
+          <li class="nav-item">
+            <div class="translate-widget" onclick="toggleTranslate()">
+              <i class="fas fa-globe" title="Translate"></i>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  {% block content %}
+  {% endblock %}
+
+  <!-- Loading Overlay -->
+  <div id="loading" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(13, 110, 253, 0.9), rgba(102, 16, 242, 0.9)); z-index: 9999; backdrop-filter: blur(10px);">
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white;">
+      <div class="spinner-border text-light mb-3" role="status" style="width: 3rem; height: 3rem;">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <h4 style="font-weight: 300; margin: 0;">Analyzing Domain URL...</h4>
+      <p style="opacity: 0.8; margin-top: 0.5rem;">Please wait while we scan for threats</p>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('modernNavbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Hamburger animation
+    document.querySelector('.navbar-toggler-modern').addEventListener('click', function() {
+      document.getElementById('hamburger').classList.toggle('open');
+    });
+
+    // Active nav link
+    const currentLocation = location.pathname;
+    const navLinks = document.querySelectorAll('.nav-link-modern');
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === currentLocation) {
+        link.classList.add('active');
+      }
+    });
+
+    // Toggle translate widget
+    function toggleTranslate() {
+      const translateElement = document.getElementById('google_translate_element');
+      if (translateElement.style.display === 'none') {
+        translateElement.style.display = 'block';
+        translateElement.style.position = 'fixed';
+        translateElement.style.top = '80px';
+        translateElement.style.right = '20px';
+        translateElement.style.zIndex = '1001';
+        translateElement.style.background = 'white';
+        translateElement.style.padding = '10px';
+        translateElement.style.borderRadius = '8px';
+        translateElement.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+      } else {
+        translateElement.style.display = 'none';
+      }
+    }
+
+    // Collapsible functionality
     var coll = document.getElementsByClassName("collapsible");
     var i;
 
     for (i = 0; i < coll.length; i++) {
-        coll[i].addEventListener("click", function() {
-            this.classList.toggle("active");
-            var content = this.nextElementSibling;
-            if (content.style.display === "block") {
-                content.style.display = "none";
-            } else {
-                content.style.display = "block";
-            }
-        });
+      coll[i].addEventListener("click", function() {
+        this.classList.toggle("active");
+        var content = this.nextElementSibling;
+        if (content.style.display === "block") {
+          content.style.display = "none";
+        } else {
+          content.style.display = "block";
+        }
+      });
     }
-</script>
-  </body>
-  </html>
+  </script>
+</body>
+</html>

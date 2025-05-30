@@ -18,6 +18,18 @@ import tldextract
 import socket
 from flask_mail import Mail, Message
 from flask_login import UserMixin
+import os
+import base64
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.chrome.service import Service
+from webdriver_manager.chrome import ChromeDriverManager
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+import time
+import hashlib
+
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'your_secret_key_here'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///site.db'  # SQLite database
@@ -57,7 +69,7 @@ def extract_tld(url):
 
 def domain_ip_address(url):
     try:
-        result = dns.resolver.query(url, 'A')
+        result = dns.resolver.resolve(url, 'A')  # Updated from query to resolve
         # Return the first IP address found
         for ipval in result:
             return ipval.to_text()
@@ -107,11 +119,11 @@ def is_indexed_by_google(url):
 
     
 def https_token(url):
-     return url.startswith("https://")
-     if has_https(url):
-        print("URL contains 'https://'")
-     else:
-         print("URL does not contain 'https://'")
+    # Only return the result of the check, remove unreachable code
+    return url.startswith("https://")
+    
+
+
 
 # Load the trained model from file
 loaded_model = pickle.load(open('machine_train_model.pkl', 'rb'))
@@ -152,17 +164,24 @@ def get_domain_age(creation_date):
 def get_whois_info(url):
     try:
         whois_info = whois.whois(url)
-        if whois_info:
+        if whois_info and whois_info.creation_date:
             if isinstance(whois_info.creation_date, list):
                 # In some cases, creation_date may be a list of dates (e.g., for multiple registration events)
                 creation_date = min(whois_info.creation_date)
             else:
                 creation_date = whois_info.creation_date
+            
             # Get the age of the domain
-            age = get_domain_age(creation_date)
+            try:
+                age = get_domain_age(creation_date)
+            except:
+                age = None
+                
             return {'domain_name': whois_info.domain_name, 'registrar': whois_info.registrar,
                     'creation_date': creation_date, 'expiration_date': whois_info.expiration_date,
                     'age': age}
+        else:
+            return None
     except Exception as e:
         # If an error occurs during WHOIS lookup, return None
         print(f"Error fetching WHOIS information: {str(e)}")
@@ -416,13 +435,50 @@ def predict():
         Domain_server = detect_domain_server(root_domain)
         api_key = "D3aS8wtUXlNjHRu63mvIraGTeXe7NP5U"
         ip_reputation = get_ip_reputation(api_key, root_domain)
+        
+        # Capture website screenshot
+        print(f"Capturing screenshot for: {query}")
+        screenshot_data_url = get_screenshot_data_url(query, timeout=15)
+        screenshot_filename = None
+        
+        # Also save as file for backup
+        if screenshot_data_url:
+            try:
+                screenshot_filename = capture_website_screenshot(query, timeout=15)
+            except Exception as e:
+                print(f"Error saving screenshot file: {str(e)}")
+        
         # Make predictions
         prediction = loaded_model.predict([url])
 
         
         
         # Render the result template with the prediction and WHOIS information
-        return render_template('result.html',check_rep=check_rep,lenght=lenght,list_special=list_special,count_special=count_special,special=special,Domain_server = Domain_server,tld=tld,ip_reputation=ip_reputation,is_ip=is_ip,detect_obfuscated=detect_obfuscated,iframe=iframe,paths=paths,extract_sub=extract_sub,query=query,has_https=has_https,ip_address=ip_address,shorten=shorten, is_indexed=is_indexed,url=url, prediction= prediction, whois_info=whois_info,root_domain=root_domain,)
+        return render_template('result.html',
+                             check_rep=check_rep,
+                             lenght=lenght,
+                             list_special=list_special,
+                             count_special=count_special,
+                             special=special,
+                             Domain_server=Domain_server,
+                             tld=tld,
+                             ip_reputation=ip_reputation,
+                             is_ip=is_ip,
+                             detect_obfuscated=detect_obfuscated,
+                             iframe=iframe,
+                             paths=paths,
+                             extract_sub=extract_sub,
+                             query=query,
+                             has_https=has_https,
+                             ip_address=ip_address,
+                             shorten=shorten,
+                             is_indexed=is_indexed,
+                             url=url,
+                             prediction=prediction,
+                             whois_info=whois_info,
+                             root_domain=root_domain,
+                             screenshot_data_url=screenshot_data_url,
+                             screenshot_filename=screenshot_filename)
 
 
 # Define the SignupForm
@@ -592,6 +648,132 @@ def generate_reports():
     # Pass the fetched data to the HTML template
     return render_template('reports.html', data=data)
 
+def capture_website_screenshot(url, timeout=10):
+    """
+    Capture a screenshot of a website using Selenium WebDriver.
+    
+    Args:
+        url (str): The URL of the website to capture
+        timeout (int): Maximum time to wait for page load
+        
+    Returns:
+        str: Filename of the saved screenshot or None if failed
+    """
+    driver = None
+    try:
+        # Ensure URL has proper protocol
+        if not url.startswith(('http://', 'https://')):
+            url = 'http://' + url
+            
+        # Create a unique filename based on URL hash and timestamp
+        url_hash = hashlib.md5(url.encode()).hexdigest()
+        timestamp = int(time.time())
+        filename = f"screenshot_{url_hash}_{timestamp}.png"
+        filepath = os.path.join(app.static_folder, 'screenshots', filename)
+        
+        # Set up Chrome options for headless browsing
+        chrome_options = Options()
+        chrome_options.add_argument('--headless')  # Run in background
+        chrome_options.add_argument('--no-sandbox')
+        chrome_options.add_argument('--disable-dev-shm-usage')
+        chrome_options.add_argument('--disable-gpu')
+        chrome_options.add_argument('--window-size=1920,1080')
+        chrome_options.add_argument('--disable-extensions')
+        chrome_options.add_argument('--disable-plugins')
+        chrome_options.add_argument('--disable-images')  # Faster loading
+        chrome_options.add_argument('--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36')
+        
+        # Initialize WebDriver
+        service = Service(ChromeDriverManager().install())
+        driver = webdriver.Chrome(service=service, options=chrome_options)
+        
+        # Set page load timeout
+        driver.set_page_load_timeout(timeout)
+        
+        # Navigate to the URL
+        driver.get(url)
+        
+        # Wait for page to load
+        WebDriverWait(driver, timeout).until(
+            EC.presence_of_element_located((By.TAG_NAME, "body"))
+        )
+        
+        # Additional wait for dynamic content
+        time.sleep(2)
+        
+        # Take screenshot
+        driver.save_screenshot(filepath)
+        
+        return filename
+        
+    except Exception as e:
+        print(f"Error capturing screenshot for {url}: {str(e)}")
+        return None
+        
+    finally:
+        if driver:
+            driver.quit()
+
+def get_screenshot_data_url(url, timeout=10):
+    """
+    Capture a website screenshot and return as base64 data URL for immediate display.
+    
+    Args:
+        url (str): The URL of the website to capture
+        timeout (int): Maximum time to wait for page load
+        
+    Returns:
+        str: Base64 data URL of the screenshot or None if failed
+    """
+    driver = None
+    try:
+        # Ensure URL has proper protocol
+        if not url.startswith(('http://', 'https://')):
+            url = 'http://' + url
+            
+        # Set up Chrome options for headless browsing
+        chrome_options = Options()
+        chrome_options.add_argument('--headless')
+        chrome_options.add_argument('--no-sandbox')
+        chrome_options.add_argument('--disable-dev-shm-usage')
+        chrome_options.add_argument('--disable-gpu')
+        chrome_options.add_argument('--window-size=1200,800')
+        chrome_options.add_argument('--disable-extensions')
+        chrome_options.add_argument('--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36')
+        
+        # Initialize WebDriver
+        service = Service(ChromeDriverManager().install())
+        driver = webdriver.Chrome(service=service, options=chrome_options)
+        
+        # Set page load timeout
+        driver.set_page_load_timeout(timeout)
+        
+        # Navigate to the URL
+        driver.get(url)
+        
+        # Wait for page to load
+        WebDriverWait(driver, timeout).until(
+            EC.presence_of_element_located((By.TAG_NAME, "body"))
+        )
+        
+        # Additional wait for dynamic content
+        time.sleep(1)
+        
+        # Get screenshot as base64
+        screenshot_base64 = driver.get_screenshot_as_base64()
+        
+        # Create data URL
+        data_url = f"data:image/png;base64,{screenshot_base64}"
+        
+        return data_url
+        
+    except Exception as e:
+        print(f"Error capturing screenshot for {url}: {str(e)}")
+        return None
+        
+    finally:
+        if driver:
+            driver.quit()
 
 if __name__ == '__main__':
     with app.app_context():

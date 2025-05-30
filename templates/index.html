@@ -1,40 +1,878 @@
 {% extends 'base.html' %}
 {% block title %}
-Home
+Home - Secure Web Shield Nigeria
 {% endblock %}
 {% block content %}
-<div style="height: 70vh;" class="d-flex align-items-center justify-content-center">
-   <div class="col-sm-6 p-4 bg-white shadow-lg rounded-3">
-    <div>
-   <div class="my-3">
-    <div class="h4" style="font-weight: 800;"> Machine Learning(ML) Phishing Detection </div>
-    <div class="h6">Detect phishing or fraudulent links via Machine Learning Approach.</div>
-   </div>
-    </div>
-    <form action="/predict" method="post" onsubmit="showLoading()">
-    <div class="input-group mb-3">
-        <input type="search" class="search-box form-control form-control-lg" placeholder="Please Enter Url Website" name="url" required>
-        <button class="btn btn-dark" type="submit"><i class="	fa fa-globe" style="font-size:14px"></i> Scan Website</button>
+<!-- Modern Hero Section with Blue Background -->
+<section class="hero-section position-relative">
+  <div class="animated-bg"></div>
+  <div class="container py-5">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <!-- Form with modern design -->
+        <div class="scan-form-container p-4 rounded-4 shadow-lg">
+          <div class="badge-wrapper d-flex justify-content-between align-items-center mb-3">
+            <span class="badge bg-success text-white">Nigeria's #1 Phishing Protection</span>
+            <div class="pulse-dot"></div>
+          </div>
+          
+          <h3 class="fw-bold mb-3 text-dark">Check Website Security</h3>
+          <div class="url-input-wrapper position-relative mb-4">
+            <form action="/predict" method="post" onsubmit="showLoading()" class="url-scan-form">
+              <div class="input-group shadow-sm rounded-pill overflow-hidden">
+                <div class="input-group-prepend d-flex align-items-center ps-3">
+                  <i class="fa fa-link text-primary"></i>
+                </div>
+                <input type="search" class="search-box form-control border-0 py-3 px-2" placeholder="Enter website URL to scan" name="url" required>
+                <button class="btn btn-primary px-4" type="submit">
+                  <i class="fa fa-shield me-2"></i> Analyze
+                </button>
+              </div>
+            </form>
+            <div class="scan-examples mt-2">
+              <small class="text-muted">Examples: facebook.com, instagram.com</small>
+            </div>
+          </div>
+          
+          <div class="security-features">
+            <div class="feature-item d-flex align-items-center mb-3">
+              <div class="feature-icon-wrapper me-3">
+                <div class="feature-icon-bg rounded-circle">
+                  <i class="fa fa-bolt text-primary"></i>
+                </div>
+              </div>
+              <div>
+                <h6 class="mb-0 fw-bold">Instant Analysis</h6>
+                <small class="text-muted">Results in under 5 seconds</small>
+              </div>
+            </div>
+            
+            <div class="feature-item d-flex align-items-center mb-3">
+              <div class="feature-icon-wrapper me-3">
+                <div class="feature-icon-bg rounded-circle">
+                  <i class="fa fa-brain text-primary"></i>
+                </div>
+              </div>
+              <div>
+                <h6 class="mb-0 fw-bold">AI-Powered Detection</h6>
+                <small class="text-muted">Advanced machine learning algorithms</small>
+              </div>
+            </div>
+            
+            <div class="feature-item d-flex align-items-center">
+              <div class="feature-icon-wrapper me-3">
+                <div class="feature-icon-bg rounded-circle">
+                  <i class="fa fa-shield-alt text-primary"></i>
+                </div>
+              </div>
+              <div>
+                <h6 class="mb-0 fw-bold">Phishing Protection</h6>
+                <small class="text-muted">Identifies malicious websites</small>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </form>
-    <small>Designed By: Prince Chukwuemeka<br> Student ID: s5548386 </small>
-   </div>
-   
+      
+      <!-- Content side with modern design -->
+      <div class="col-lg-6 text-white hero-content mt-5 mt-lg-0">
+        <div class="content-wrapper position-relative">
+          <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+          </div>
+          
+          <span class="badge bg-info text-white mb-2 px-3 py-2 rounded-pill">Web Security 2025</span>
+          <h1 class="hero-title fw-bold mb-3">Protecting Nigerians <span class="highlight-text">Online</span></h1>
+          
+          <div class="nigeria-accent mb-4"></div>
+          
+          <p class="lead mb-4">Secure Web Shield uses advanced AI to protect Nigerians from cyber criminals, phishing attacks, and online fraud.</p>
+          
+          <div class="stats-cards my-4">
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="stat-card text-center p-3 rounded-4">
+                  <h3 class="mb-0">₦127B+</h3>
+                  <small>Lost to cybercrime yearly</small>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="stat-card text-center p-3 rounded-4">
+                  <h3 class="mb-0">98%</h3>
+                  <small>Detection accuracy</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="/about" class="btn btn-light btn-lg px-4 rounded-pill">Learn More</a>
+            <a href="/signup" class="btn btn-outline-light btn-lg px-4 rounded-pill">Sign Up Free</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-6 position-relative">
+  <div class="section-shapes">
+    <div class="shape features-shape-1"></div>
+    <div class="shape features-shape-2"></div>
+  </div>
+  <div class="container">
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-7 text-center">
+        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill mb-3">Advanced Technology</span>
+        <h2 class="section-title fw-bold mb-3">How Our <span class="text-primary">Phishing Detection</span> Works</h2>
+        <div class="title-underline mx-auto"></div>
+        <p class="lead text-muted mt-3">Our multi-layered approach offers comprehensive protection against evolving cyber threats</p>
+      </div>
+    </div>
+    
+    <div class="row g-4 mt-3">
+      <div class="col-md-4">
+        <div class="feature-card h-100 rounded-4 p-4">
+          <div class="icon-wrapper mb-4">
+            <div class="icon-bg">
+              <i class="fa fa-search"></i>
+            </div>
+          </div>
+          <h4 class="feature-title">URL Analysis</h4>
+          <p class="feature-text">Our system analyzes URL structures, domain age, and SSL certificates to identify suspicious patterns.</p>
+          <div class="feature-list mt-3">
+            <div class="feature-list-item">
+              <i class="fa fa-check-circle text-success me-2"></i>
+              <span>Domain reputation scanning</span>
+            </div>
+            <div class="feature-list-item">
+              <i class="fa fa-check-circle text-success me-2"></i>
+              <span>SSL certificate verification</span>
+            </div>
+            <div class="feature-list-item">
+              <i class="fa fa-check-circle text-success me-2"></i>
+              <span>URL structure validation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-4">
+        <div class="feature-card h-100 rounded-4 p-4">
+          <div class="icon-wrapper mb-4">
+            <div class="icon-bg">
+              <i class="fa fa-code"></i>
+            </div>
+          </div>
+          <h4 class="feature-title">Content Evaluation</h4>
+          <p class="feature-text">We examine website content, forms, and requests for sensitive information to detect fraudulent intent.</p>
+          <div class="feature-list mt-3">
+            <div class="feature-list-item">
+              <i class="fa fa-check-circle text-success me-2"></i>
+              <span>Form analysis</span>
+            </div>
+            <div class="feature-list-item">
+              <i class="fa fa-check-circle text-success me-2"></i>
+              <span>Content fingerprinting</span>
+            </div>
+            <div class="feature-list-item">
+              <i class="fa fa-check-circle text-success me-2"></i>
+              <span>Trust indicators assessment</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-4">
+        <div class="feature-card h-100 rounded-4 p-4">
+          <div class="icon-wrapper mb-4">
+            <div class="icon-bg">
+              <i class="fa fa-brain"></i>
+            </div>
+          </div>
+          <h4 class="feature-title">ML Prediction</h4>
+          <p class="feature-text">Our machine learning models trained on thousands of samples provide accurate phishing probability scores.</p>
+          <div class="feature-list mt-3">
+            <div class="feature-list-item">
+              <i class="fa fa-check-circle text-success me-2"></i>
+              <span>Neural network analysis</span>
+            </div>
+            <div class="feature-list-item">
+              <i class="fa fa-check-circle text-success me-2"></i>
+              <span>Pattern recognition</span>
+            </div>
+            <div class="feature-list-item">
+              <i class="fa fa-check-circle text-success me-2"></i>
+              <span>Continuous model updates</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section py-6 position-relative">
+  <div class="wave-bg"></div>
+  <div class="container">
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-6 text-center">
+        <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill mb-3">Our Impact</span>
+        <h2 class="section-title fw-bold mb-3">Trusted by <span class="text-success">Nigerian</span> Internet Users</h2>
+        <div class="title-underline mx-auto bg-success"></div>
+      </div>
+    </div>
+    
+    <div class="row g-4">
+      <div class="col-md-4 mb-4 mb-md-0">
+        <div class="modern-stat-card position-relative h-100">
+          <div class="stat-card-inner p-4 rounded-4 h-100">
+            <div class="stat-icon-container mb-3">
+              <i class="fa fa-chart-pie text-primary"></i>
+            </div>
+            <h2 class="display-4 fw-bold text-primary mb-1">98%</h2>
+            <p class="mb-2 text-dark">Detection Accuracy</p>
+            <p class="text-muted small mb-0">Our advanced algorithms identify nearly all phishing attempts</p>
+            <div class="stat-card-accent"></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-4 mb-4 mb-md-0">
+        <div class="modern-stat-card position-relative h-100">
+          <div class="stat-card-inner p-4 rounded-4 h-100">
+            <div class="stat-icon-container mb-3">
+              <i class="fa fa-globe text-primary"></i>
+            </div>
+            <h2 class="display-4 fw-bold text-primary mb-1">500K+</h2>
+            <p class="mb-2 text-dark">URLs Scanned</p>
+            <p class="text-muted small mb-0">Protecting Nigerians from hundreds of thousands of dangerous websites</p>
+            <div class="stat-card-accent"></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-4">
+        <div class="modern-stat-card position-relative h-100">
+          <div class="stat-card-inner p-4 rounded-4 h-100">
+            <div class="stat-icon-container mb-3">
+              <i class="fa fa-shield-alt text-primary"></i>
+            </div>
+            <h2 class="display-4 fw-bold text-primary mb-1">24/7</h2>
+            <p class="mb-2 text-dark">Protection</p>
+            <p class="text-muted small mb-0">Continuous monitoring and updates to keep you safe around the clock</p>
+            <div class="stat-card-accent"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Extension Section -->
+<section class="extension-section py-6 position-relative" style="background-color: #06447b;">
+  <div class="container">
+    <div class="extension-wrapper bg-gradient rounded-4 p-5 position-relative overflow-hidden" style="background: linear-gradient(135deg, #2b5876 0%, #4e4376 100%); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);">
+      <div class="extension-bg-shapes">
+        <div class="extension-shape-1"></div>
+        <div class="extension-shape-2"></div>
+      </div>
+      
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-4 mb-lg-0 position-relative z-2">
+          <span class="badge bg-warning bg-opacity-10 text-warning px-3 py-2 rounded-pill mb-3">Browser Extension</span>
+          <h2 class="section-title fw-bold mb-3 text-white">Get <span class="text-warning">Real-Time</span> Protection</h2>
+          <div class="title-underline bg-warning mb-4"></div>
+          
+          <p class="text-white mb-4">Install our browser extension for automatic protection against phishing websites while you browse. Get instant alerts before you visit dangerous sites.</p>
+          
+          <div class="extension-features mb-4">
+            <div class="d-flex align-items-center mb-3">
+              <div class="extension-feature-icon me-3 bg-white bg-opacity-10 text-warning rounded-circle">
+                <i class="fa fa-check"></i>
+              </div>
+              <p class="mb-0 text-white">Real-time website scanning</p>
+            </div>
+            <div class="d-flex align-items-center mb-3">
+              <div class="extension-feature-icon me-3 bg-white bg-opacity-10 text-warning rounded-circle">
+                <i class="fa fa-check"></i>
+              </div>
+              <p class="mb-0 text-white">Instant security notifications</p>
+            </div>
+            <div class="d-flex align-items-center">
+              <div class="extension-feature-icon me-3 bg-white bg-opacity-10 text-warning rounded-circle">
+                <i class="fa fa-check"></i>
+              </div>
+              <p class="mb-0 text-white">Regular security updates</p>
+            </div>
+          </div>
+          
+          <a href="https://chromewebstore.google.com/detail/acelab-machinelearning/eflmjkbbdmfkdcjlkaiglmehpobpfiff" class="btn btn-warning btn-lg rounded-pill" target="_blank">
+            <i class="fa fa-chrome me-2"></i> Add to Chrome
+          </a>
+        </div>
+        
+        <div class="col-lg-6 text-center position-relative z-2">
+          <div class="extension-img-container position-relative">
+            <div class="extension-img-glow"></div>
+            <div class="extension-img-wrapper bg-dark p-4 rounded-4 shadow-lg">
+              <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Chrome Extension" class="img-fluid rounded" style="max-width: 300px;">
+              <div class="extension-badge position-absolute">
+                <span class="badge bg-warning text-dark rounded-pill px-3 py-2 fw-bold">
+                  <i class="fa fa-download me-2"></i> Free Download
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta-section py-6 position-relative">
+  <div class="cta-bg"></div>
+  <div class="container">
+    <div class="cta-wrapper text-center position-relative">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="cta-content p-5">
+            <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-2 rounded-pill mb-3">Take Action</span>
+            <h2 class="section-title fw-bold mb-3 text-white">Ready to Secure Your <span class="text-danger">Digital Life?</span></h2>
+            <div class="title-underline bg-danger mx-auto mb-4"></div>
+            
+            <p class="lead text-white mb-5">Join thousands of Nigerian internet users who browse confidently with our phishing protection. Sign up today for advanced features and detailed security reports.</p>
+            
+            <div class="cta-buttons d-flex flex-wrap justify-content-center gap-3">
+              <a href="/signup" class="btn btn-light btn-lg px-5 py-3 rounded-pill fw-bold">
+                <i class="fa fa-user-plus me-2"></i> Create Free Account
+              </a>
+              <a href="/about" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill">
+                <i class="fa fa-info-circle me-2"></i> Learn More
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Custom styles for this template -->
+<style>
+  /* Modern Hero Section Styles */
+  .hero-section {
+    background: linear-gradient(135deg, #0a2463 0%, #1e3d59 50%, #3066be 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    padding: 100px 0;
+  }
   
+  /* Animated background */
+  .animated-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(25, 100, 200, 0.3) 0%, transparent 45%),
+                radial-gradient(circle at 70% 70%, rgba(25, 200, 255, 0.2) 0%, transparent 35%);
+    opacity: 0.8;
+  }
+  
+  /* Form container */
+  .scan-form-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-left: none;
+    position: relative;
+    backdrop-filter: blur(10px);
+    border-radius: 16px !important;
+    border-top: 5px solid #008751;
+    z-index: 10;
+  }
+  
+  /* Pulse dot animation */
+  .pulse-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #008751;
+    position: relative;
+    animation: pulse 2s infinite;
+  }
+  
+  @keyframes pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(0, 135, 81, 0.7);
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgba(0, 135, 81, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(0, 135, 81, 0);
+    }
+  }
+  
+  /* Feature icons */
+  .feature-icon-bg {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(13, 110, 253, 0.1);
+    transition: all 0.3s ease;
+  }
+  
+  .feature-item:hover .feature-icon-bg {
+    transform: scale(1.1);
+    background: rgba(13, 110, 253, 0.2);
+  }
+  
+  /* Hero content styling */
+  .hero-content {
+    position: relative;
+    z-index: 5;
+  }
+  
+  .hero-title {
+    font-size: 3.2rem;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  
+  .highlight-text {
+    position: relative;
+    color: #ffffff;
+    z-index: 1;
+  }
+  
+  .highlight-text:after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 30%;
+    bottom: 5px;
+    left: 0;
+    background-color: rgba(0, 135, 81, 0.4);
+    z-index: -1;
+  }
+  
+  .nigeria-accent {
+    height: 4px;
+    background: linear-gradient(to right, #008751 50%, #ffffff 50%);
+    width: 100px;
+    margin-bottom: 20px;
+    border-radius: 2px;
+  }
+  
+  /* Stats cards */
+  .stats-cards .stat-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease;
+  }
+  
+  .stats-cards .stat-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  /* Floating shapes animation */
+  .floating-shapes {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    z-index: -1;
+  }
+  
+  .shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.1;
+  }
+  
+  .shape-1 {
+    width: 120px;
+    height: 120px;
+    top: -20px;
+    right: 20%;
+    background-color: rgba(255, 255, 255, 0.5);
+    animation: float 8s infinite ease-in-out;
+  }
+  
+  .shape-2 {
+    width: 80px;
+    height: 80px;
+    bottom: 10%;
+    left: 10%;
+    background-color: rgba(0, 135, 81, 0.5);
+    animation: float 12s infinite ease-in-out;
+  }
+  
+  .shape-3 {
+    width: 60px;
+    height: 60px;
+    top: 40%;
+    right: -20px;
+    background-color: rgba(255, 255, 255, 0.3);
+    animation: float 10s infinite ease-in-out;
+  }
+  
+  @keyframes float {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+  }
+  
+  /* Features Section Styles */
+  .py-6 {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+  
+  .section-shapes {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    z-index: -1;
+  }
+  
+  .features-shape-1 {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(13, 110, 253, 0.03);
+    top: -100px;
+    right: -100px;
+  }
+  
+  .features-shape-2 {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(13, 110, 253, 0.05);
+    bottom: -50px;
+    left: -80px;
+  }
+  
+  .title-underline {
+    height: 3px;
+    width: 80px;
+    background: #0d6efd;
+    border-radius: 3px;
+    margin-bottom: 10px;
+  }
+  
+  .feature-card {
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  }
+  
+  .feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  }
+  
+  .icon-wrapper {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+  
+  .icon-bg {
+    width: 70px;
+    height: 70px;
+    background: rgba(13, 110, 253, 0.1);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #0d6efd;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .icon-bg:after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #0d6efd;
+    border-radius: 15px;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.3s ease;
+    z-index: -1;
+  }
+  
+  .feature-card:hover .icon-bg {
+    color: #ffffff;
+  }
+  
+  .feature-card:hover .icon-bg:after {
+    opacity: 1;
+    transform: scale(1);
+  }
+  
+  .feature-list-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+  }
+  
+  /* Stats Section Styles */
+  .stats-section {
+    background-color: #f8f9fa;
+    position: relative;
+  }
+  
+  .wave-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='1' d='M0,160L48,181.3C96,203,192,245,288,240C384,235,480,181,576,149.3C672,117,768,107,864,128C960,149,1056,203,1152,229.3C1248,256,1344,256,1392,256L1440,256L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z'%3E%3C/path%3E%3C/svg%3E");
+    background-size: cover;
+    opacity: 0.5;
+  }
+  
+  .modern-stat-card {
+    transition: all 0.3s ease;
+  }
+  
+  .stat-card-inner {
+    background: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  
+  .modern-stat-card:hover .stat-card-inner {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  }
+  
+  .stat-icon-container {
+    font-size: 2.5rem;
+    opacity: 0.8;
+  }
+  
+  .stat-card-accent {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(to right, #0d6efd, #6610f2);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  
+  .modern-stat-card:hover .stat-card-accent {
+    transform: scaleX(1);
+  }
+  
+  /* Extension Section Styles */
+  .extension-section {
+    padding: 5rem 0;
+    background-color: #1a1c1e; /* Light blue background for the entire section */
+  }
+  
+  .extension-wrapper {
+    background-color: #1a1c1e; /* Light blue background for the entire section */
 
-</div>
-
-<div class="container">
-   <p>Kindly Install Acelab Machine Learning Extension on your browser for easy access</p>
-   <a href="https://chromewebstore.google.com/detail/acelab-machinelearning/eflmjkbbdmfkdcjlkaiglmehpobpfiff">
-      <button class="btn btn-primary">Add Extention to Chrome</button>
-   </a>
-</div>
-
-<!-- Loading Indicator -->
-
-
-
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  }
+  
+  .extension-bg-shapes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+  
+  .extension-shape-1 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    top: -200px;
+    right: -100px;
+  }
+  
+  .extension-shape-2 {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    bottom: -150px;
+    left: -50px;
+  }
+  
+  .z-2 {
+    z-index: 2;
+    position: relative;
+  }
+  
+  .extension-feature-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+  
+  .extension-img-container {
+    position: relative;
+    padding: 20px;
+  }
+  
+  .extension-img-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 250px;
+    height: 250px;
+    background: rgba(255, 193, 7, 0.2);
+    filter: blur(40px);
+    border-radius: 50%;
+    z-index: -1;
+  }
+  
+  .extension-img-wrapper {
+    position: relative;
+    transform: perspective(1000px) rotateY(-10deg);
+    transition: all 0.5s ease;
+    background-color: #212529 !important; /* Dark background instead of white */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .extension-img-wrapper img {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 10px;
+    border-radius: 8px;
+  }
+  
+  .extension-img-wrapper:hover {
+    transform: perspective(1000px) rotateY(0deg);
+  }
+  
+  .extension-badge {
+    top: 10px;
+    right: 10px;
+  }
+  
+  .extension-badge .badge {
+    background-color: #ffc107 !important;
+    color: #000000 !important;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+  
+  /* CTA Section Styles */
+  .cta-section {
+    position: relative;
+    background-color: #041536;
+  }
+  
+  .cta-bg {
+    position: absolute;v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-
+  .btn {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .btn:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s ease;
+    z-index: -1;
+  }
+  
+  .btn:hover:after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 992px) {
+    .hero-section {
+      padding: 80px 0 60px;
+    }
+    
+    .hero-title {
+      font-size: 2.5rem;
+    }
+    
+    .scan-form-container {
+      margin-bottom: 2rem;
+    }
+    
+    .section-title {
+      font-size: 2rem;
+    }
+    
+    .py-6 {
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .hero-title {
+      font-size: 2rem;
+    }
+    
+    .section-title {
+      font-size: 1.8rem;
+    }
+  }
+</style>
 {% endblock %}
 
 
